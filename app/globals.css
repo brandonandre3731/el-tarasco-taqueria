@@ -192,10 +192,13 @@ body {
 .hero-meta .val { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.1em; color: var(--color-cream); text-transform: none; }
 @media (max-width: 700px) {
   .hero-meta {
-    position: static; margin-top: 32px;
+    position: relative; bottom: auto; left: auto;
+    z-index: 3;
+    margin-top: 32px;
     flex-direction: column; gap: 14px; align-items: flex-start;
     padding-top: 24px; border-top: 1px solid rgba(245,235,216,0.12);
   }
+  .hero-meta > div { position: relative; z-index: 3; width: 100%; }
   .hero-meta .val { font-size: 12px; }
   .hero-meta .label { font-size: 9px; letter-spacing: 0.18em; }
 }
@@ -1052,8 +1055,14 @@ body {
 }
 .topnav .call-short { display: none; }
 @media (max-width: 800px) {
+  .topnav {
+    padding: 10px 14px;
+    mix-blend-mode: normal;
+    background: linear-gradient(180deg, rgba(26,20,16,0.92) 0%, rgba(26,20,16,0.7) 70%, rgba(26,20,16,0) 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
   .topnav .links { display: none; }
-  .topnav { padding: 12px 16px; }
   .topnav .brand { font-size: 12px; gap: 8px; letter-spacing: 0.14em; }
   .topnav .brand img { width: 28px; height: 28px; }
   .topnav .call { padding: 9px 14px; font-size: 11px; letter-spacing: 0.1em; }
